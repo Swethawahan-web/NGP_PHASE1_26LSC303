@@ -6,3 +6,15 @@ public class Main
 		System.out.println("NGP \"CS\" BATCH");
 	}
 }
+
+2.unit digit
+
+import java.util.*;
+class Main
+{
+    public static void main (String[] args) {
+    Scanner obj=new Scanner(System.in);
+    int a = obj.nextInt();
+    System.out.print(a%10);
+    }
+}
