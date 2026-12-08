@@ -19,7 +19,7 @@ class Main
     }
 }
 
-4.index valu
+3.index value
 
 import java.util.*;
 class Main
@@ -30,3 +30,40 @@ class Main
     System.out.print(ch);
     }
 }
+
+4 check the numbers are equal:-
+
+import java.util.*;
+public class Main{
+public static void main(String[] args){
+Scanner sc=new Scanner(System.in);
+int a=sc.nextInt();
+if(a==0){
+System.out.println(a+"      equal");
+}
+else{
+System.out.println(a+"      not equal");
+}
+}
+}
+
+
+5 Greatest of two number
+
+import java.util.*;
+public class Main{
+public static void main(String[] args){
+Scanner sc=new Scanner(System.in);
+int a=sc.nextInt();
+int b =sc.nextInt();
+if(a<b){
+   System.out.println(b + " is  Greatest");
+}
+else{
+   System.out.println(a +" is  Greatest");
+}
+sc.close();
+}
+}
+
+
