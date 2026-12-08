@@ -31,7 +31,7 @@ class Main
     }
 }
 
-4 check the numbers are equal:-
+4.check the numbers are equal:-
 
 import java.util.*;
 public class Main{
@@ -48,7 +48,7 @@ System.out.println(a+"      not equal");
 }
 
 
-5 Greatest of two number
+5.Greatest of two number
 
 import java.util.*;
 public class Main{
@@ -66,4 +66,47 @@ sc.close();
 }
 }
 
+6.check the number is negative positive or zero
 
+
+import java.util.*;
+public class Main{
+public static void main(String[] args){
+Scanner sc=new Scanner(System.in);
+int a=sc.nextInt();
+int b =sc.nextInt();
+if(a>0){
+   System.out.println("Positive");
+}
+else if(a<0){
+   System.out.println("Negative");
+}
+else{
+   System.out.println("Zero");
+}
+sc.close();
+}
+}
+
+7.divisible by 3
+
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter a number: ");
+        int num = sc.nextInt();
+
+        if (num % 3 == 0) {
+            System.out.println(num + " divisible by 3");
+        } else {
+            System.out.println(num + " not divisible by 3 and remainder is " + (num % 3));
+        }
+
+        sc.close();
+    }
+}
