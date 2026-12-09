@@ -1,0 +1,28 @@
+1.railway time valid / invalid
+
+  
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter hours: ");
+        int h = sc.nextInt();
+
+        System.out.print("Enter minutes: ");
+        int m = sc.nextInt();
+
+        System.out.print("Enter seconds: ");
+        int s = sc.nextInt();
+
+        if (h >= 0 && h <= 23 &&
+            m >= 0 && m <= 59 &&
+            s >= 0 && s <= 59) {
+
+            System.out.println("VALID");
+        } else {
+            System.out.println("INVALID");
+        }
+    }
+}
