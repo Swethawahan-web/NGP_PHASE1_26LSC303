@@ -28,3 +28,32 @@ public static void main(String[] args) {
    Main m = new Main(rollno,name);
 }
 }
+
+3.Calculate the area of rectangle
+import java.util.Scanner;
+
+class Rectangle {
+    private double length;
+    private double breadth;
+
+    public Rectangle(double length, double breadth) {
+        this.length = length;
+        this.breadth = breadth;
+    }
+
+    public double calculateArea() {
+        return length * breadth;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        double length = sc.nextDouble();
+        double breadth = sc.nextDouble();
+
+        Rectangle rect = new Rectangle(length, breadth);
+        System.out.println("Area: " + rect.calculateArea());
+        sc.close();
+    }
+}
