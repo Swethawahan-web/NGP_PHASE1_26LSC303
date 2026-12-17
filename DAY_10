@@ -1,141 +1,116 @@
-1.single inheritence
-
-
-class grandfather
+1.SINGLE INHERITANCE
+class father{
+    void fath(){
+        System.out.println("appa");
+    }
+}
+class son extends father{
+    void so(){
+        System.out.println("son");
+    }
+}
+public class Main
 {
-    void gen1()
-    {
-        System.out.println("Gold");
+public static void main(String[] args) {
+son ob=new son();
+ob.fath();
+ob.so();
+}
+}
+
+2.MULTILEVEL INHERITANCE
+class grandfather{
+    void grandfath(){
+        System.out.println("thatha");
     }
 }
-class Father extends grandfather{
-    void gen2(){
-        System.out.println("Diment");
+class father extends grandfather{
+    void fath(){
+        System.out.println("appa");
     }
 }
-class Main
+class son extends father{
+    void so(){
+        System.out.println("son");
+    }
+}
+public class Main
 {
-	public static void main(String[] args) {
-		Father f = new Father();
-		grandfather g = new grandfather();
-		g.gen1();
-		f.gen2();
-		System.out.print("grandfather properties");
-	}
+public static void main(String[] args) {
+son ob=new son();
+ob.grandfath();
+ob.fath();
+ob.so();
+}
 }
 
-
-2.Multileve Inheritace
-class grandfather
+3.HIERARCHIAL INHERITANCE
+class father{
+    void fath(){
+        System.out.println("appa");
+    }
+}
+class daughter extends father{
+    void daught(){
+        System.out.println("ponnu");
+    }
+}
+class son extends father{
+    void so(){
+        System.out.println("son");
+    }
+}
+public class Main
 {
-    void gen1()
-    {
-        System.out.println("Gold");
+public static void main(String[] args) {
+son ob=new son();
+ob.fath();
+ob.so();
+daughter obj=new daughter();
+obj.fath();
+obj.daught();
+}
+}
+
+4.HYBRID INHERITANCE
+class father{
+    void fath(){
+        System.out.println("appa");
     }
 }
-class Father extends grandfather{
-    void gen2(){
-        System.out.println("Diment");
-    }
-}
-class son extends Father{
-    void gen3(){
-        System.out.println("platinum");
+class daughter extends father{
+    void daught(){
+        System.out.println("ponnu");
     }
 }
 
-class Main
+
+class son extends daughter{
+    void so(){
+        System.out.println("son");
+    }
+}
+class d1 extends daughter{
+    void da1(){
+        System.out.println("ponnu 2");
+    }
+}
+   
+public class Main
 {
-	public static void main(String[] args) {
-		Father f = new Father();
-		grandfather g = new grandfather();
-		son s = new son();
-		g.gen1();
-		f.gen2();
-		s.gen3();
-		
-		System.out.print("grandfather properties");
-	}
+public static void main(String[] args) {
+son ob=new son();
+ob.fath();
+ob.so();
+ob.daught();
+d1 obj=new d1();
+obj.fath();
+obj.daught();
+obj.da1();
+}
 }
 
-3.hierarchical
-
-
-class grandfather
-{
-    void gen1()
-    {
-        System.out.println("Gold");
-    }
-}
-class Father extends grandfather{
-    void gen2(){
-        System.out.println("Diment");
-    }
-}
-class son extends grandfather{
-    void gen3(){
-        System.out.println("platinum");
-    }
-}
-
-class Main
-{
-	public static void main(String[] args) {
-		Father f = new Father();
-		grandfather g = new grandfather();
-		son s = new son();
-		g.gen1();
-		f.gen2();
-		s.gen3();
-		
-		System.out.print("grandfather properties");
-	}
-}
-
-
-4. hybrid 
-
-class grandfather
-{
-    void gen1()
-    {
-        System.out.println("Gold");
-    }
-}
-class Father extends grandfather{
-    void gen2(){
-        System.out.println("Diment");
-    }
-}
-class son extends Father{
-    void gen3(){
-        System.out.println("platinum");
-    }
-}
-class daughter extends son{
-    void gen4(){
-        System.out.println("thangoo");
-    }
-}
-
-class Main
-{
-	public static void main(String[] args) {
-		Father f = new Father();
-		grandfather g = new grandfather();
-		son s = new son();
-		daughter d = new daughter();
-		g.gen1();
-		f.gen2();
-		s.gen3();
-		d.gen4();
-		
-
-	}
-}
-
-FINAL CLASS
+5.FINAL CLASS
 final class father{
     void fath(){
         System.out.println("appa");
@@ -205,8 +180,12 @@ public class Main {
 }
 
 Main.java:10: error: display() in Child cannot override display() in Parent
+    public void display() {
+                ^
+  overridden method is final
+1 error
 
-
+8.BANK ACCOUNT MANAGER
 class BankAccount
 {
     private String accountHolder;
@@ -232,7 +211,7 @@ class BankAccount
             balance=balance+amount;
             System.out.println("Amount deposited");
         }
-        else 
+        else
         System.out.println("Invalid deposit amount");
     }
     public void withdraw(double amount )
@@ -242,11 +221,11 @@ class BankAccount
             balance =balance -amount;
             System.out.println("Withdraw successful");
         }
-        else 
+        else
         System.out.print("insufficient balance or Invalid amount");
     }
 }
-class Main 
+class Main
 {
     public static void main (String[] args) {
         BankAccount obj=new BankAccount("xyz",5000);
@@ -257,4 +236,37 @@ class Main
         obj.withdraw(1500);
         System.out.println("Balance after withdraw "+obj.getBalance());
     }
+}
+
+9.SUPER KEYWORD
+
+class a{
+    int x=10;
+    a(){
+        System.out.println("A");
+    }
+    void display(){
+        System.out.println("display a");
+    }
+}
+class b extends a{
+    int x=30;
+   
+    b(){
+        super();
+        System.out.println("B "+super.x);
+    }
+    void display(){
+        super.display();
+        System.out.println("display b");
+    }
+   
+   
+}
+public class Main
+{
+public static void main(String[] args) {
+       b obj=new b();
+       obj.display();
+}
 }
