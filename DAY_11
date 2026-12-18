@@ -1,0 +1,299 @@
+1.MethodOver loading
+
+import java.util.*;
+
+class Main
+{
+    void add(int a, int b)
+    {
+        System.out.println(a+b);
+    }
+    void add(int a, int b, int c)
+    {
+        System.out.println(a+b+c);
+    }
+    
+	public static void main(String[] args) {
+	    Scanner obj = new Scanner(System.in);
+	    int a = obj.nextInt();
+	    int b = obj.nextInt();
+	    int c = obj.nextInt();
+	    Main m = new Main();
+	    m.add(a,b);
+	    m.add(a,b,c);
+	}
+}
+
+
+2.
+
+import java.util.*;
+
+class Main
+{
+    void add(int a, char b)
+    {
+        System.out.println(a+" "+b);
+    }
+    void add(char a, int c)
+    {
+        System.out.println(a+" "+c);
+    }
+    
+	public static void main(String[] args) {
+	    Scanner obj = new Scanner(System.in);
+	    int a = obj.nextInt();
+	    char b = obj.next().charAt(0);
+	    Main m = new Main();
+	    m.add(a,b);
+	    m.add(b,a);
+	}
+}
+
+
+3.
+
+import java.util.Scanner;
+
+class Student {
+    String studentName;
+    int registerNumber;
+
+    Student(String name, int regNo) {
+        studentName = name;
+        registerNumber = regNo;
+    }
+
+    int calculateTotal(int m1, int m2) {
+        return m1 + m2;
+    }
+
+    int calculateTotal(int m1, int m2, int m3) {
+        return m1 + m2 + m3;
+    }
+
+    int calculateTotal(int m1, int m2, int m3, int m4) {
+        return m1 + m2 + m3 + m4;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter Student Name: ");
+        String name = sc.nextLine();
+
+        System.out.print("Enter Register Number: ");
+        int regNo = sc.nextInt();
+
+        Student s = new Student(name, regNo);
+
+        System.out.print("Enter Number of Subjects (2/3/4): ");
+        int n = sc.nextInt();
+
+        int total = 0;
+
+        if (n == 2) {
+            System.out.print("Enter 2 marks: ");
+            int a = sc.nextInt();
+            int b = sc.nextInt();
+            total = s.calculateTotal(a, b);
+        }
+        else if (n == 3) {
+            System.out.print("Enter 3 marks: ");
+            int a = sc.nextInt();
+            int b = sc.nextInt();
+            int c = sc.nextInt();
+            total = s.calculateTotal(a, b, c);
+        }
+        else if (n == 4) {
+            System.out.print("Enter 4 marks: ");
+            int a = sc.nextInt();
+            int b = sc.nextInt();
+            int c = sc.nextInt();
+            int d = sc.nextInt();
+            total = s.calculateTotal(a, b, c, d);
+        }
+        else {
+            System.out.println("Invalid number of subjects!");
+            sc.close();
+            return;
+        }
+
+        System.out.println("\n--- Student Details ---");
+        System.out.println("Student Name: " + s.studentName);
+        System.out.println("Register Number: " + s.registerNumber);
+        System.out.println("Total Marks: " + total);
+
+        sc.close();
+    }
+}
+
+
+4.
+
+
+import java.util.Scanner;
+class Payment
+{
+    void pay()
+    {
+        System.out.println("payment should be processed by Bank.");
+    }
+}
+class GPay extends Payment
+{
+    void Payment(){
+    System.out.println("Pin is required");
+    }
+}
+class Creditcard extends Payment{
+    void pay(){
+        System.out.println("Number & expiry date is required");
+    }
+}
+class Main
+{
+    public static void main(String[] args){
+        Payment G = new GPay();
+        G.pay();
+        Payment C = new Creditcard();
+        C.pay();
+    }
+}
+
+5.
+import java.util.Scanner;
+
+class Shape {
+    Shape() {
+        System.out.println("Shape Area Calculation");
+    }
+
+    void calculateArea() {
+        System.out.println("Calculating Area");
+    }
+}
+
+class Circle extends Shape {
+    double radius;
+
+    Circle(double r) {
+        radius = r;
+    }
+
+    void calculateArea() {
+        System.out.println("Circle Area: " + (3.14 * radius * radius));
+    }
+}
+
+class Rectangle extends Shape {
+    double length, breadth;
+
+    Rectangle(double l, double b) {
+        length = l;
+        breadth = b;
+    }
+
+    void calculateArea() {
+        System.out.println("Rectangle Area: " + (length * breadth));
+    }
+}
+
+class Triangle extends Shape {
+    double base, height;
+
+    Triangle(double b, double h) {
+        base = b;
+        height = h;
+    }
+
+    void calculateArea() {
+        System.out.println("Triangle Area: " + (0.5 * base * height));
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter Circle Radius: ");
+        double r = sc.nextDouble();
+
+        System.out.print("Enter Rectangle Length: ");
+        double l = sc.nextDouble();
+
+        System.out.print("Enter Rectangle Breadth: ");
+        double b = sc.nextDouble();
+
+        System.out.print("Enter Triangle Base: ");
+        double base = sc.nextDouble();
+
+        System.out.print("Enter Triangle Height: ");
+        double h = sc.nextDouble();
+
+        Circle c = new Circle(r);
+        Rectangle rect = new Rectangle(l, b);
+        Triangle t = new Triangle(base, h);
+
+        System.out.println("\n--- Area of Shapes ---");
+
+        c.calculateArea();
+        rect.calculateArea();
+        t.calculateArea();
+
+        sc.close();
+    }
+}
+
+6.
+import java.util.Scanner;
+
+interface Payment {
+    void pay(double amount);
+}
+
+class GooglePay implements Payment {
+    public void pay(double amount) {
+        System.out.println("Payment Method: Google Pay");
+        System.out.println("Amount Paid: Rs." + amount);
+    }
+}
+
+class CreditCard implements Payment {
+    public void pay(double amount) {
+        System.out.println("Payment Method: Credit Card");
+        System.out.println("Amount Paid: Rs." + amount);
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter Payment Amount: ");
+        double amount = sc.nextDouble();
+
+        System.out.println("1. Google Pay");
+        System.out.println("2. Credit Card");
+
+        System.out.print("Enter Your Choice: ");
+        int choice = sc.nextInt();
+
+        Payment p;
+
+        if (choice == 1) {
+            p = new GooglePay();
+            p.pay(amount);
+        }
+        else if (choice == 2) {
+            p = new CreditCard();
+            p.pay(amount);
+        }
+        else {
+            System.out.println("Invalid Choice!");
+        }
+
+        sc.close();
+    }
+}
+
