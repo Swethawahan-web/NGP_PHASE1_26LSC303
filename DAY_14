@@ -66,3 +66,19 @@ public static void main(String[] args) {
         System.out.print(fib(i)+" ");
 }
 } 
+5.SUM OF DIGITS USING RECURSION
+import java.util.*;
+public class Main
+{
+    static int m(int n){
+        if(n==0){
+            return 1;
+        }
+        return (n%10)*m(n/10);
+    }
+public static void main(String[] args) {
+        Scanner sc = new Scanner (System.in);
+        int n=sc.nextInt();
+        System.out.println(m(n));
+}
+}     
